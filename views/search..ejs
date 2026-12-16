@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>検索結果</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>「<%= searchTerm %>」の検索結果</h1>
+    <p><a href="/">ブログ一覧へ戻る</a></p>
+
+    <% if (blogs.length === 0) { %>
+    <p>一致する記事はありません。</p>
+    <% } %>
+
+    <% for (let i = 0; i < blogs.length; i++) { %>
+    <div class="card">
+      <p>ID: <%= blogs[i].id %></p>
+      <h2><%= blogs[i]["タイトル"] %></h2>
+      <p><%= blogs[i]["投稿日"] %></p>
+      <p><%= blogs[i]["内容"] %></p>
+    </div>
+    <% } %>
+  </body>
+</html>

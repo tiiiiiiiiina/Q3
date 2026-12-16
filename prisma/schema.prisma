@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Question {
+  id   Int    @id @default(autoincrement())
+  title String
+  content String
+  authorName String
+  category String
+  createAt DateTime
+  answers Answer[]
+  isResolved Boolean @default(false)
+  userId Int?
+  user   User? @relation(fields: [userId], references: [id])
+  bestAnswerId Int?    @unique
+  bestAnswer   Answer? @relation("BestAnswer", fields: [bestAnswerId], references: [id], onDelete: SetNull)
+}
+
+model Answer {
+  id         Int      @id @default(autoincrement())
+  content    String
+  authorName String
+  createAt   DateTime @default(now())
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  userId Int?
+  user   User? @relation(fields: [userId], references: [id])
+  bestForQuestion Question? @relation("BestAnswer")
+  likes AnswerLike[]
+  notifications Notification[]
+}
+
+model User {
+  id           Int    @id @default(autoincrement())
+  username     String @unique
+  passwordHash String
+  questions Question[]
+  answers   Answer[]
+  likes AnswerLike[]
+  notifications Notification[]
+}
+
+model AnswerLike {
+  userId   Int
+  answerId Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answer   Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@id([userId, answerId])
+}
+
+model Notification {
+  id          Int      @id @default(autoincrement())
+  recipientId Int
+  answerId    Int
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  recipient User   @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+  answer    Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+}

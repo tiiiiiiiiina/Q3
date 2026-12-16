@@ -1,0 +1,29 @@
+<!--views/create.ejs-->
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>質問を投稿</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>質問を投稿</h1>
+    <form action="/create" method="POST">
+      <label for="title">タイトル</label>
+      <input id="title" name="title" required />
+      <label for="content">本文</label>
+      <textarea id="content" name="content" required></textarea>
+      <label for="authorName">投稿者氏名</label>
+      <input id="authorName" name="authorName" required />
+      <label for="category">カテゴリ</label>
+      <select id="category" name="category" required>
+        <option value="">選択してください</option>
+        <option value="授業">授業</option>
+        <option value="課外活動">課外活動</option>
+        <option value="その他">その他</option>
+      </select>
+      <button type="submit">追加</button>
+    </form>
+  </body>
+</html>

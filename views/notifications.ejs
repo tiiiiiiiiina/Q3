@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>通知</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <main>
+      <p><a href="/">質問一覧へ戻る</a></p>
+      <h1>通知</h1>
+
+      <% if (notifications.length === 0) { %>
+        <p class="card">通知はありません。</p>
+      <% } else { %>
+        <ul class="notification-list">
+          <% for (const notification of notifications) { %>
+            <li class="card notification-item">
+              <div>
+                <span class="status-badge <%= notification.isRead ? "status-read" : "status-unread" %>">
+                  <%= notification.isRead ? "既読" : "未読" %>
+                </span>
+                <p><a href="/questions/<%= notification.answer.question.id %>"><%= notification.answer.question.title %></a> に新しい回答が付きました。</p>
+              </div>
+              <% if (!notification.isRead) { %>
+                <form action="/notifications/<%= notification.id %>/read" method="POST">
+                  <button type="submit">既読にする</button>
+                </form>
+              <% } %>
+            </li>
+          <% } %>
+        </ul>
+      <% } %>
+    </main>
+  </body>
+</html>

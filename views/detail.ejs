@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= question.title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <p><a href="/">質問一覧へ戻る</a></p>
+    <article class="card">
+      <h1><%= question.title %></h1>
+      <p><%= question.category %> · <%= question.authorName %></p>
+      <p class="question-content"><%= question.content %></p>
+      
+      <% if (viewerId && question.userId === viewerId) { %>
+        <a href="/update/<%= question.id %>">編集する</a>
+        <a href="/delete/<%= question.id %>">削除する</a>
+      <% } %>
+        
+      <p>状態：<span class="status-badge <%= question.isResolved ? "status-resolved" : "status-unresolved" %>"><%= question.isResolved ? "解決済み" : "未解決" %></span></p>
+
+      <% if (viewerId && question.userId === viewerId) { %>
+        <form action="/update/<%= question.id %>/resolution" method="POST">
+          <input type="hidden" name="isResolved" value="<%= !question.isResolved %>">
+          <button type="submit">
+            <%= question.isResolved ? "未解決に戻す" : "解決済みにする" %>
+          </button>
+        </form>
+      <% } %>
+    </article>
+    <section>
+  <h2>回答</h2>
+
+  <% if (question.answers.length === 0) { %>
+    <p>まだ回答はありません。</p>
+  <% } %>
+
+  <% for (const answer of question.answers) { %>
+
+    <% if (question.bestAnswerId === answer.id) { %>
+      <p><strong>ベストアンサー</strong></p>
+    <% } else if (viewerId && question.userId === viewerId) { %>
+      <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/best" method="POST">
+        <button type="submit">ベストアンサーに選ぶ</button>
+      </form>
+    <% } %>
+
+    <% if (viewerId && answer.userId === viewerId) { %>
+    <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete"
+      method="POST"
+      onsubmit="return confirm('この回答を削除しますか？');">
+      <button type="submit" class="danger">回答を削除</button>
+    </form>
+    <% } %>
+    <div class="card">
+      <p><strong><%= answer.authorName %></strong></p>
+      <p class="question-content"><%= answer.content %></p>
+      <p>いいね：<%= answer._count.likes %> 件</p>
+      <% if (viewerId) { %>
+        <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/like" method="POST">
+          <input type="hidden" name="liked" value="<%= answer.likes.length === 0 %>">
+          <button type="submit">
+            <%= answer.likes.length > 0 ? "いいねを取り消す" : "いいね" %>
+          </button>
+        </form>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+<form action="/questions/<%= question.id %>/answers" method="POST">
+  <h2>回答を投稿</h2>
+
+  <label for="answer-author">回答者名</label>
+  <input id="answer-author" name="authorName" required>
+
+  <label for="answer-content">回答本文</label>
+  <textarea id="answer-content" name="content" required></textarea>
+
+  <button type="submit">回答を投稿する</button>
+</form>
+  </body>
+</html>

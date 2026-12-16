@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>質問を削除</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>質問を削除</h1>
+    <p>「<%= question.title %>」を削除しますか？</p>
+    <form action="/delete/<%= question.id %>" method="POST">
+      <button class="danger" type="submit">削除する</button>
+      <a href="/questions/<%= question.id %>">キャンセル</a>
+    </form>
+  </body>
+</html>
